@@ -4,16 +4,24 @@
     <name>Pathfinder</name>
     <vendor>johannsoetbeer</vendor>
     <description><![CDATA[
-        <p><b>Pathfinder</b> is a repository that provides a pure template to make it easier to create a new plugin project.</p>
-        <p>The main goal of this template is to speed up the setup phase of plugin development for both new and experienced developers by preconfiguring the project scaffold and CI, linking to the proper documentation pages, and keeping everything organized.</p>
+        <p><b>Pathfinder</b> is an AI-powered planning assistant for developers.</p>
+        <p>Input your project idea, and Pathway generates a structured, step-by-step plan.</p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
-
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.johannsoetbeer.pathfinder.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.johannsoetbeer.pathfinder.startup.MyProjectActivity" />
+        <toolWindow id="Pathfinder"
+                    anchor="right"
+                    factoryClass="com.github.johannsoetbeer.pathfinder.toolwindow.PathfinderWindowFactory"/>
     </extensions>
+
+    <actions>
+        <action id="com.github.johannsoetbeer.pathfinder.actions.GeneratePathfinderAction"
+                class="com.github.johannsoetbeer.pathfinder.actions.GeneratePathfinderAction"
+                text="Generate Pathfinder Plan..."
+                description="Generates a step-by-step development plan">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
 </idea-plugin>
