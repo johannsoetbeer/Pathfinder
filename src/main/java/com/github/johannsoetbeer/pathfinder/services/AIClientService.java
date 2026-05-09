@@ -53,7 +53,7 @@ public class AIClientService {
         String systemInstruction = "You are Pathfinder, an AI coding assistant. " +
                 "Provide a brief, motivating introduction for the user's project idea. " +
                 "Then, generate a structured checklist of development tasks using the format '- [ ] Task description'. " +
-                "Keep it concise and actionable. End with a sentence inviting the user to ask further questions.";
+                "Keep it concise and actionable.";
 
         String fullPrompt = systemInstruction + "\\n\\nUser Idea: " + escapedPrompt;
         return "{\"contents\": [{\"parts\":[{\"text\": \"" + fullPrompt + "\"}]}]}";
