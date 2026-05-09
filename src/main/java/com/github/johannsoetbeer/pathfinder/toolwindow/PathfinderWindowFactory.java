@@ -1,5 +1,6 @@
 package com.github.johannsoetbeer.pathfinder.toolwindow;
 
+import com.github.johannsoetbeer.pathfinder.services.AIClientService;
 import com.intellij.openapi.project.Project;
 import com.intellij.openapi.wm.ToolWindow;
 import com.intellij.openapi.wm.ToolWindowFactory;
@@ -38,30 +39,22 @@ public class PathfinderWindowFactory implements ToolWindowFactory {
         panel.add(scrollPane, BorderLayout.CENTER);
 
         generateBtn.addActionListener(e -> {
-            String userIdea = inputField.getText().toLowerCase();
+            String userIdea = inputField.getText();
+            resultArea.setText("Plan is being created...");
 
-            java.util.List<String> steps = new java.util.ArrayList<>();
 
-            if (userIdea.contains("plugin")) {
-                steps.add("Study the IntelliJ SDK Documentation");
-                steps.add("Import the official JetBrains template");
-                steps.add("Create the ToolWindow structure");
-                steps.add("Register everything in the plugin.xml");
-            } else if (userIdea.contains("web") || userIdea.contains("app")) {
-                steps.add("Choose a Frontend Framework (React/Vue)");
-                steps.add("Setup a Backend Server");
-                steps.add("Deploy to a Hosting Provider");
-            } else {
-                steps.add("Research the core requirements for: " + userIdea);
-                steps.add("Create a basic prototype");
-            }
+            AIClientService aiService = new AIClientService();
 
-            StringBuilder planBuilder = new StringBuilder("Pathfinder Plan for: " + inputField.getText() + "\n\n");
-            for (int i = 0; i < steps.size(); i++) {
-                planBuilder.append((i + 1)).append(". ").append(steps.get(i)).append("\n");
-            }
-
-            resultArea.setText(planBuilder.toString());
+            aiService.callGemini(userIdea).thenAccept(response -> {
+                SwingUtilities.invokeLater(() -> {
+                    resultArea.setText(response);
+                });
+            }).exceptionally(ex -> {
+                SwingUtilities.invokeLater(() -> {
+                    resultArea.setText("Error: " + ex.getMessage());
+                });
+                return null;
+            });
         });
 
         Content content = ContentFactory.getInstance().createContent(panel, "", false);
