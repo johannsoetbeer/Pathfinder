@@ -1,45 +1,44 @@
-# Pathfinder
+# Pathfinder AI – IntelliJ Project Architect
 
-![Build](https://github.com/johannsoetbeer/Pathfinder/workflows/Build/badge.svg)
-[![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
+**Pathfinder AI** is an intelligent IntelliJ IDEA plugin designed to help developers transform project ideas into structured, actionable roadmaps. By integrating **Google Gemini 2.5 Flash**, it generates instant project plans directly within your IDE.
 
-## Template ToDo list
-- [x] Create a new [IntelliJ Platform Plugin Template][template] project.
-- [ ] Get familiar with the [template documentation][template].
-- [ ] Adjust the [group](./gradle.properties), as well as the [id](./src/main/resources/META-INF/plugin.xml), [name](./src/main/resources/META-INF/plugin.xml), and [sources package](./src/main/kotlin).
-- [ ] Adjust the plugin [description](./src/main/resources/META-INF/plugin.xml) (see [Tips][docs:plugin-description]) and this README to describe what your plugin does.
-- [ ] Review the [Legal Agreements](https://plugins.jetbrains.com/docs/marketplace/legal-agreements.html?from=IJPluginTemplate).
-- [ ] [Publish a plugin manually](https://plugins.jetbrains.com/docs/intellij/publishing-plugin.html?from=IJPluginTemplate) for the first time.
-- [ ] Set the `MARKETPLACE_ID` in the above README badges. You can obtain it once the plugin is published to JetBrains Marketplace.
-- [ ] Set the [Plugin Signing](https://plugins.jetbrains.com/docs/intellij/plugin-signing.html?from=IJPluginTemplate) related [secrets](https://github.com/JetBrains/intellij-platform-plugin-template#environment-variables).
-- [ ] Set the [Deployment Token](https://plugins.jetbrains.com/docs/marketplace/plugin-upload.html?from=IJPluginTemplate).
-- [ ] Click the <kbd>Watch</kbd> button on the top of the [IntelliJ Platform Plugin Template][template] to be notified about releases containing new features and fixes.
+## Features
 
-This Fancy IntelliJ Platform Plugin is going to be your implementation of the brilliant ideas that you have.
+*   **AI Plan Generation:** Create detailed step-by-step guides for your project ideas.
+*   **Interactive Checklist:** Track your progress with a dynamic task list including a visual progress bar.
+*   **Markdown Export:** Export your generated plans as `.md` files for project documentation.
+*   **Seamless Integration:** A dedicated tool window that aligns perfectly with the native IntelliJ look and feel.
 
-## Installation
+## Getting Started
 
-- Using the IDE built-in plugin system:
+### Prerequisites
+*   **Java 21:** Set the proper SDK to Java 21 within the Project Structure settings.
+*   **IntelliJ IDEA 2025.1** or newer.
+*   A valid **Google Gemini API Key**.
 
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "Pathfinder"</kbd> >
-  <kbd>Install</kbd>
+### Installation
+1.  Build it locally using `./gradlew buildPlugin`.
+2.  Navigate to `Settings` > `Tools` > `Pathfinder AI`.
+3.  Enter your API Key in the secure settings panel.
 
-- Using JetBrains Marketplace:
-
-  Go to [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID) and install it by clicking the <kbd>Install to ...</kbd> button in case your IDE is running.
-
-  You can also download the [latest release](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID/versions) from JetBrains Marketplace and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
-
-- Manually:
-
-  Download the [latest release](https://github.com/johannsoetbeer/Pathfinder/releases/latest) and install it manually using
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+> Note: The PlugIn might be available in the IntelliJ marketplace in the future. 
 
 
----
-Plugin based on the [IntelliJ Platform Plugin Template][template].
+### Usage
+1.  Open the **Pathfinder** tool window (located on the right-side bar of the IDE).
+2.  Enter your project idea into the input field (e.g., *"I want to code a python calculator"*).
+3.  Click **Generate Pathfinder Plan**.
+4.  Use the checkboxes to mark your progress as you build.
 
-[template]: https://github.com/JetBrains/intellij-platform-plugin-template
-[docs:plugin-description]: https://plugins.jetbrains.com/docs/intellij/plugin-user-experience.html#plugin-description-and-presentation
+## Development
+
+This project is built using the **IntelliJ Platform Plugin Template**.
+
+### Essential Gradle Tasks
+*   `./gradlew runIde`: Launches a development instance of IntelliJ with the plugin installed.
+*   `./gradlew verifyPlugin`: Checks the plugin's compatibility against target IDE versions.
+*   `./gradlew test`: Executes the integrated functional tests.
+
+## Changelog
+All notable changes are documented in the [CHANGELOG.md](./CHANGELOG.md) file.
+

@@ -1,11 +1,18 @@
-<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
-<idea-plugin>
+    <idea-plugin>
     <id>com.github.johannsoetbeer.pathfinder</id>
     <name>Pathfinder</name>
     <vendor>johannsoetbeer</vendor>
     <description><![CDATA[
         <p><b>Pathfinder</b> is an AI-powered planning assistant for developers.</p>
-        <p>Input your project idea, and Pathway generates a structured, step-by-step plan.</p>
+        <p>Simply describe your idea and receive an optimal plan to develop your project.</p>
+
+        <h3>Key Features:</h3>
+        <ul>
+            <li><b>AI Architect:</b> Uses Google Gemini to generate a custom step-by-step plan for your project.</li>
+            <li><b>Interactive Progress:</b> Check off completed tasks and keep track of your progress.</li>
+            <li><b>Markdown Export:</b> Export your entire plan as a structured .md file for your repository or documentation.</li>
+        </ul>
+
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
@@ -13,6 +20,7 @@
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow id="Pathfinder"
                     anchor="right"
+                    icon="com.intellij.icons.AllIcons.Actions.ListFiles"
                     factoryClass="com.github.johannsoetbeer.pathfinder.toolwindow.PathfinderWindowFactory"/>
         <applicationService serviceImplementation="com.github.johannsoetbeer.pathfinder.settings.PathfinderSettingsState"/>
         <applicationConfigurable

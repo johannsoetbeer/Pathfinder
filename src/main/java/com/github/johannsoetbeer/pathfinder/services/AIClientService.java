@@ -18,9 +18,10 @@ public class AIClientService {
             .build();
 
     public CompletableFuture<String> callGemini(String prompt) {
-        String apiKey = PathfinderSettingsState.getInstance().apiKey;
+        String apiKey = PathfinderSettingsState.getInstance().apiKey.trim();
 
         String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
+
         String jsonBody = getString(prompt);
 
         HttpRequest request = HttpRequest.newBuilder()
