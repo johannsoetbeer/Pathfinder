@@ -14,6 +14,10 @@
         <toolWindow id="Pathfinder"
                     anchor="right"
                     factoryClass="com.github.johannsoetbeer.pathfinder.toolwindow.PathfinderWindowFactory"/>
+        <applicationService serviceImplementation="com.github.johannsoetbeer.pathfinder.settings.PathfinderSettingsState"/>
+        <applicationConfigurable
+                instance="com.github.johannsoetbeer.pathfinder.settings.PathfinderConfigurable"
+                displayName="Pathfinder AI Settings"/>
     </extensions>
 
     <actions>
