@@ -1,6 +1,6 @@
 # Pathfinder Changelog
 
-## [1.0.0] - 2026-05-09
+## [Unreleased] - 2026-05-09
 
 ### Added
 - **AI Planning:** Integration with Gemini 2.5 for step-by-step roadmaps.
