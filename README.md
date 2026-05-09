@@ -2,7 +2,7 @@
 
 **Pathfinder AI** is an intelligent IntelliJ IDEA plugin designed to help developers transform project ideas into structured, actionable plans. By integrating **Google Gemini 2.5 Flash**, it generates instant project plans directly within your IDE.
 
-## Features
+## Features 
 
 *   **AI Plan Generation:** Create detailed step-by-step guides for your project ideas.
 *   **Interactive Checklist:** Track your progress with a dynamic task list including a visual progress bar.
