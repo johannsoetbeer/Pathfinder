@@ -40,7 +40,7 @@ public class PathfinderWindowFactory implements ToolWindowFactory {
 
         generateBtn.addActionListener(e -> {
             String userIdea = inputField.getText();
-            resultArea.setText("Plan is being created...");
+            resultArea.setText("Plan is being created... Please wait...");
 
 
             AIClientService aiService = new AIClientService();
