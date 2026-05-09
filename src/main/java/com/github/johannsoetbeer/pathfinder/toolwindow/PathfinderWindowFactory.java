@@ -13,6 +13,7 @@ import com.intellij.ui.content.ContentFactory;
 import org.jetbrains.annotations.NotNull;
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class PathfinderWindowFactory implements ToolWindowFactory {
     @Override
@@ -37,8 +38,30 @@ public class PathfinderWindowFactory implements ToolWindowFactory {
         panel.add(scrollPane, BorderLayout.CENTER);
 
         generateBtn.addActionListener(e -> {
-            String userIdea = inputField.getText();
-            resultArea.setText("Generate plan for: " + userIdea + "...");
+            String userIdea = inputField.getText().toLowerCase();
+
+            java.util.List<String> steps = new java.util.ArrayList<>();
+
+            if (userIdea.contains("plugin")) {
+                steps.add("Study the IntelliJ SDK Documentation");
+                steps.add("Import the official JetBrains template");
+                steps.add("Create the ToolWindow structure");
+                steps.add("Register everything in the plugin.xml");
+            } else if (userIdea.contains("web") || userIdea.contains("app")) {
+                steps.add("Choose a Frontend Framework (React/Vue)");
+                steps.add("Setup a Backend Server");
+                steps.add("Deploy to a Hosting Provider");
+            } else {
+                steps.add("Research the core requirements for: " + userIdea);
+                steps.add("Create a basic prototype");
+            }
+
+            StringBuilder planBuilder = new StringBuilder("Pathfinder Plan for: " + inputField.getText() + "\n\n");
+            for (int i = 0; i < steps.size(); i++) {
+                planBuilder.append((i + 1)).append(". ").append(steps.get(i)).append("\n");
+            }
+
+            resultArea.setText(planBuilder.toString());
         });
 
         Content content = ContentFactory.getInstance().createContent(panel, "", false);
