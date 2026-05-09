@@ -1,6 +1,6 @@
-# Pathfinder AI – IntelliJ Project Architect
+# Pathfinder – IntelliJ Project Architect
 
-**Pathfinder AI** is an intelligent IntelliJ IDEA plugin designed to help developers transform project ideas into structured, actionable plans. By integrating **Google Gemini 2.5 Flash**, it generates instant project plans directly within your IDE.
+**Pathfinder** is an intelligent IntelliJ IDEA plugin designed to help developers transform project ideas into structured, actionable plans. By integrating **Google Gemini 2.5 Flash**, it generates instant project plans directly within IntelliJ IDEA.
 
 ## Features 
 
@@ -13,7 +13,7 @@
 
 ### Prerequisites
 *   **Java 21:** Set the proper SDK to Java 21 within the Project Structure settings.
-*   **IntelliJ IDEA 2025.1** or newer.
+*   **IntelliJ IDEA 2024.1** or newer.
 *   A valid **Google Gemini API Key**.
 
 ### Installation
